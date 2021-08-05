@@ -1,4 +1,4 @@
-# GEFF Wiki
+# GEFF
 ​
 ## Overview
 ​
