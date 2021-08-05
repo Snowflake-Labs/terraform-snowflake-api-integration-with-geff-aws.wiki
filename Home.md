@@ -40,11 +40,11 @@ We invoke the external function with the following optional parameters:
 | `base-url` | `str` | is prepended to url unless it already starts with base-url |
 | `url` | `str` | is appended to base-url, unless it already starts with base-url |
 | `method` | `str` | GET, POST are support methods at this time. |
-| `headers` | `str` / Dict | The following custom headers are supported by the lambda at this time and represent the corresponding values as mentioned below: 1. Header 1 <br> 2. Header 2 |
-| `kwargs` | `str` / Dict | Represents any additional keyword arguments to be passed to |
-| `auth` | `str` / Dict/ None | pinned authentication headers, e.g. {"host": "good.com", "bearer": "hunter2"} can be KMS ciphertext or Secrets Manager ARN to avoid Snowflake being able to retrieve secret or send anywhere other than pinned host |
-| `params` | `str` / Dict | query parameters passed to the |
-| `verbose` | `bool` | default to false, if set to true, returns {"headers": {...}, "body": ...} in lieu of just the body |
+| `headers` | `str` / `Dict` | The following custom headers are supported by the lambda at this time and represent the corresponding values as mentioned below: 1. Header 1 <br> 2. Header 2 |
+| `kwargs` | `str` / `Dict` | Represents any additional keyword arguments to be passed to |
+| `auth` | `str` / `Dict` / `None` | pinned authentication headers, e.g. {"host": "good.com", "bearer": "hunter2"} can be KMS ciphertext or Secrets Manager ARN to avoid Snowflake being able to retrieve secret or send anywhere other than pinned host |
+| `params` | `str` / `Dict` | query parameters passed to the |
+| `verbose` | `bool` | defaults to false, if set to true, returns {"headers": {...}, "body": ...} in lieu of just the body |
 | `cursor` | `str` | OpenAPI standard cursor and parameter it should be assigned to in order to load the next page |
 | `results-path` | `str` | if present, used to extract the results from a sub-path in the response. along with "cursor" or pagination headers, this allows for construction of results by iterating over multi-page responses |
 
