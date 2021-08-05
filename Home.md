@@ -2,7 +2,15 @@
 ​
 ## Overview
 ​
-Generic External Function Framework (GEFF), is a terraform module that creates the backend infrastructure required to use Snowflake External Functions to interact with arbitrary endpoints.
+Generic External Function Framework (GEFF) is an extensible framework that is meant to be used as a _generic remote service_ in implementing a Snowflake External Function (EF). The GEFF implementation we will cover is extensible and written in Python and deployed in an AWS Lambda.
+
+EFs powered by GEFF, allow SnowSQL code to interact with arbitrary endpoints over arbitrary protocols securely, abstracting advanced deployment options like async EF (> 30 secs) invocation used to land data results in S3.
+
+Creation of a Snowflake EF/External Table (ET) breaks down into three parts:
+Creating the cloud infrastructure resources
+Creating the Snowflake Account level objects (API and Storage Integrations)
+Creating the Snowflake DB level objects (EF, ET, Stage, Pipe, etc.)
+
 ​<br />
 Creating an External Function (EF) is an involved process which requires jumping back and forth between AWS and Snowflake consoles, and using async invocation is a relatively advanced concept that can be abstracted from end users. This project aims to simplify this process by implementing a Terraform module that creates the following resources across the two providers as shown below:
 ​
