@@ -11,14 +11,16 @@ Creating the cloud infrastructure resources
 Creating the Snowflake Account level objects (API and Storage Integrations)
 Creating the Snowflake DB level objects (EF, ET, Stage, Pipe, etc.)
 
-​<br />
-Creating an External Function (EF) is an involved process which requires jumping back and forth between AWS and Snowflake consoles, and using async invocation is a relatively advanced concept that can be abstracted from end users. This project aims to simplify this process by implementing a Terraform module that creates the following resources across the two providers as shown below:
+In this Terraform module we automate (1) and (2) from above. We can automate (3) using Terraform, as well, but we use dbt for db-level objects and hence haven't cover them in the module. We create the following resources:
 ​
 | Resource            | Provider  |
 | ------------------- | --------- |
 | IAM Roles           | AWS       |
 | API Gateway         | AWS       |
+| Lambda (GEFF API)   | AWS       |
 | S3 Bucket           | AWS       |
+| S3 Bucket Event     | AWS       |
+| SNS Topic           | AWS       |
 | Storage Integration | Snowflake |
 | API Integration     | Snowflake |
 
